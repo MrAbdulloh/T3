@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:8080/api
+
+### 1. Buyurtma berish uchun mavjud mahsulotlar
+GET {{baseUrl}}/products/available
+Accept: application/json
+
+### 2. Sana holatiga ko'ra inventarizatsiya qoldiqlari
+GET {{baseUrl}}/inventory/remaining?date=2026-04-01
+Accept: application/json
+
+### 3. Tovarlarni sotib olish (Chek)
+POST {{baseUrl}}/purchases
+Content-Type: application/json
+Accept: application/json
+
+{
+    "provider_id": 1,
+    "batch_number": "BATCH-2026-001",
+    "items": [
+        {
+            "product_id": 1,
+            "storage_id": 1,
+            "quantity": 100,
+            "price": 50
+        },
+        {
+            "product_id": 2,
+            "storage_id": 1,
+            "quantity": 50,
+            "price": 30
+        }
+    ]
+}
+
+### 4. Mijoz buyurtmasini yaratish (Savdo)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+    "client_id": 1,
+    "products": [
+        {
+            "id": 1,
+            "qty": 5
+        },
+        {
+            "id": 2,
+            "qty": 10
+        }
+    ]
+}
+
+### 5. Mijozdan qaytish
+POST {{baseUrl}}/refunds/from-client
+Content-Type: application/json
+Accept: application/json
+
+{
+    "order_item_id": 1,
+    "quantity": 2
+}
+
+### 6. Yetkazib beruvchiga qaytarish
+POST {{baseUrl}}/refunds/to-provider
+Content-Type: application/json
+Accept: application/json
+
+{
+    "batch_item_id": 1,
+    "quantity": 10,
+    "reason": "Defective items"
+}
+
+### 7. Tahlil: Har bir partiya uchun foyda
+GET {{baseUrl}}/analytics/profit-per-batch
+Accept: application/json
